@@ -88,11 +88,11 @@ async function generateReport() {
                 document.getElementById('report-generated').style.display = 'none';
             }, 5000);
         } else {
-            alert("Failed to generate Excel report.");
+            showToast("Failed to generate Excel report.", 'error');
         }
     } catch (err) {
         console.error(err);
-        alert("Server error during report generation.");
+        showToast("Server error during report generation.", 'error');
     }
 }
 

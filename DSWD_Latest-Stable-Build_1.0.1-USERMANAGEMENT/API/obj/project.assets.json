@@ -2503,11 +2503,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\xampp\\htdocs\\DSWD_Latest-Stable-Build_1.0.1-USERMANAGEMENT\\API\\DswdApi.csproj",
+      "projectUniqueName": "C:\\xampp\\htdocs\\DSWD_Latest-Stable-Build_1.0.1\\API\\DswdApi.csproj",
       "projectName": "DswdApi",
-      "projectPath": "C:\\xampp\\htdocs\\DSWD_Latest-Stable-Build_1.0.1-USERMANAGEMENT\\API\\DswdApi.csproj",
+      "projectPath": "C:\\xampp\\htdocs\\DSWD_Latest-Stable-Build_1.0.1\\API\\DswdApi.csproj",
       "packagesPath": "C:\\Users\\user\\.nuget\\packages\\",
-      "outputPath": "C:\\xampp\\htdocs\\DSWD_Latest-Stable-Build_1.0.1-USERMANAGEMENT\\API\\obj\\",
+      "outputPath": "C:\\xampp\\htdocs\\DSWD_Latest-Stable-Build_1.0.1\\API\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\user\\AppData\\Roaming\\NuGet\\NuGet.Config"

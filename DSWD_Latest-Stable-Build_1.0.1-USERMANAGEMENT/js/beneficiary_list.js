@@ -1,14 +1,16 @@
 async function loadBeneficiaryList() {
     const search = document.getElementById('ben-list-search')?.value || '';
+    const tbody = document.getElementById('ben-list-table-body');
+    const emptyMsg = document.getElementById('ben-list-table-empty');
+    if (!tbody) return;
+
+    tbody.innerHTML = '';
+    if (emptyMsg) emptyMsg.style.display = 'none';
+
     try {
         const { ok, data } = await DB.get(`/beneficiary?search=${encodeURIComponent(search)}`);
-        if (!ok) return;
-
-        const tbody = document.getElementById('ben-list-table-body');
-        tbody.innerHTML = '';
-
-        if (data.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:20px; color:#888;">No beneficiaries found.</td></tr>';
+        if (!ok || !Array.isArray(data) || data.length === 0) {
+            if (emptyMsg) emptyMsg.style.display = 'flex';
             return;
         }
 
@@ -25,5 +27,6 @@ async function loadBeneficiaryList() {
         });
     } catch (err) {
         console.error("Failed to load beneficiaries", err);
+        if (emptyMsg) emptyMsg.style.display = 'flex';
     }
 }

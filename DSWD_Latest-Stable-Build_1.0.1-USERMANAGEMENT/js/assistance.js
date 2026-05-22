@@ -1,10 +1,17 @@
 async function loadAssistance() {
+    const tbody = document.getElementById('assistance-table-body');
+    const emptyMsg = document.getElementById('assistance-table-empty');
+    if (!tbody) return;
+
+    tbody.innerHTML = '';
+    if (emptyMsg) emptyMsg.style.display = 'none';
+
     try {
         const { ok, data } = await DB.get('/assistance');
-        if (!ok) return;
-
-        const tbody = document.getElementById('assistance-table-body');
-        tbody.innerHTML = '';
+        if (!ok || !Array.isArray(data) || data.length === 0) {
+            if (emptyMsg) emptyMsg.style.display = 'flex';
+            return;
+        }
 
         data.forEach(item => {
             const tr = document.createElement('tr');
@@ -19,18 +26,19 @@ async function loadAssistance() {
         });
     } catch (err) {
         console.error("Failed to load assistance", err);
+        if (emptyMsg) emptyMsg.style.display = 'flex';
     }
 }
 
 function showAddAssistanceModal() {
     document.getElementById('assistance-modal').style.display = 'block';
-    document.getElementById('modal-overlay').style.display = 'block';
+    document.getElementById('modal-overlay').classList.add('active');
     loadBeneficiaryOptions();
 }
 
 function closeAssistanceModal() {
     document.getElementById('assistance-modal').style.display = 'none';
-    document.getElementById('modal-overlay').style.display = 'none';
+    document.getElementById('modal-overlay').classList.remove('active');
 }
 
 async function loadBeneficiaryOptions() {
@@ -58,7 +66,7 @@ async function saveAssistance() {
     const rmk = document.getElementById('asst-remarks').value;
 
     if (!bid || !amt || !date) {
-        alert("Please fill in all required fields.");
+        showToast("Please fill in all required fields.", 'warning');
         return;
     }
 
@@ -74,13 +82,14 @@ async function saveAssistance() {
         });
 
         if (ok) {
-            alert("Assistance recorded successfully.");
+            showToast("Assistance recorded successfully.", 'success');
             closeAssistanceModal();
             loadAssistance();
         } else {
-            alert("Error: " + (data.message || "Unknown error"));
+            showToast("Error: " + (data.message || "Unknown error"), 'error');
         }
     } catch (err) {
-        alert("Server connection failed. Make sure the backend is running at " + DB.API_BASE);
+        showToast("Server connection failed. Make sure the backend is running.", 'error');
     }
 }
+

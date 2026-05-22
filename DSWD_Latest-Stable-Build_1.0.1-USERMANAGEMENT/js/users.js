@@ -115,7 +115,7 @@ async function showEditUserModal(id) {
     }
 
     if (!user) {
-        alert('User not found.');
+        showToast('User not found.', 'error');
         return;
     }
 
@@ -160,12 +160,12 @@ async function saveUser() {
     const status   = document.getElementById('manage-status')?.value;
 
     if (!empId || !fullName || !email) {
-        alert('Please fill in Employee ID, Full Name, and Email.');
+        showToast('Please fill in Employee ID, Full Name, and Email.', 'warning');
         return;
     }
 
     if (!id && !password) {
-        alert('Password is required for new accounts.');
+        showToast('Password is required for new accounts.', 'warning');
         return;
     }
 
@@ -183,7 +183,7 @@ async function saveUser() {
         if (ok) {
             closeUserModal();
             loadUsers();
-            alert(id ? 'Account updated successfully!' : 'Account added successfully!');
+            showToast(id ? 'Account updated successfully!' : 'Account added successfully!', 'success');
             return;
         }
     } catch { /* demo fallback */ }
@@ -200,7 +200,7 @@ async function saveUser() {
 
     closeUserModal();
     loadUsers();
-    alert(id ? 'Account updated (demo mode).' : 'Account added (demo mode).');
+    showToast(id ? 'Account updated (demo mode).' : 'Account added (demo mode).', 'success');
 }
 
 // ── 6. Toggle Active / Inactive ──────────────────────────
