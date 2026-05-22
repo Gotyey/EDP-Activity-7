@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "ZbEXAzF6cNc=",
+  "dgSpecHash": "rPqga+07GmQ=",
   "success": true,
-  "projectFilePath": "C:\\xampp\\htdocs\\DSWD_Latest-Stable-Build_1.0.1-USERMANAGEMENT\\API\\DswdApi.csproj",
+  "projectFilePath": "C:\\xampp\\htdocs\\DSWD_Latest-Stable-Build_1.0.1\\API\\DswdApi.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\user\\.nuget\\packages\\bouncycastle.cryptography\\2.2.1\\bouncycastle.cryptography.2.2.1.nupkg.sha512",
     "C:\\Users\\user\\.nuget\\packages\\closedxml\\0.105.0\\closedxml.0.105.0.nupkg.sha512",

@@ -13,7 +13,7 @@ async function submitBeneficiary() {
 
     // Basic validation
     if (!firstName || !lastName || !dob || !sex || !program) {
-        alert('Please fill in all required fields (marked with *).');
+        showToast('Please fill in all required fields (marked with *).', 'warning');
         return;
     }
 
