@@ -1,0 +1,101 @@
+/* =========================================================
+   base.css — Design Tokens, Reset, Typography
+   DSWD Information System
+   ========================================================= */
+
+:root {
+  /* Brand Colors */
+  --dswd-blue:        #003087;
+  --dswd-blue-mid:    #004ab5;
+  --dswd-blue-light:  #0060d6;
+  --dswd-red:         #ce1126;
+  --dswd-red-dark:    #a50e1f;
+  --dswd-gold:        #f5c518;
+
+  /* Neutrals */
+  --dswd-white:       #ffffff;
+  --dswd-offwhite:    #f4f6fb;
+  --dswd-gray-100:    #eef1f7;
+  --dswd-gray-200:    #d5dce8;
+  --dswd-gray-400:    #8b9ab5;
+  --dswd-gray-600:    #4a5770;
+  --dswd-gray-800:    #1e2740;
+
+  /* Status Colors */
+  --color-success:    #1a6e2e;
+  --color-success-bg: #e6f4ea;
+  --color-warning:    #c47a00;
+  --color-warning-bg: #fef8e7;
+  --color-danger:     #a50e1f;
+  --color-danger-bg:  #fde8ec;
+  --color-info:       #003087;
+  --color-info-bg:    #e8f0fe;
+
+  /* Layout */
+  --sidebar-width:    260px;
+  --topbar-height:    60px;
+
+  /* Animation */
+  --transition:       0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Shadows */
+  --shadow-sm:        0 1px 4px rgba(0,0,48,0.07);
+  --shadow-md:        0 2px 12px rgba(0,0,48,0.08);
+  --shadow-lg:        0 8px 32px rgba(0,0,48,0.14);
+}
+
+/* ── Reset ── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'IBM Plex Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--dswd-offwhite);
+  color: var(--dswd-gray-800);
+  height: 100vh;
+  display: flex;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ── Typography ── */
+h1, h2, h3, h4 {
+  font-family: 'Source Serif 4', 'Georgia', serif;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--dswd-gray-800);
+}
+
+h1 { font-size: 24px; }
+h2 { font-size: 20px; }
+h3 { font-size: 17px; }
+
+a {
+  color: var(--dswd-blue-light);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+/* ── Animations ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>DswdApi</RootNamespace>
+    <AssemblyName>DswdApi</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- MySQL ADO.NET driver -->
+    <PackageReference Include="ClosedXML" Version="0.105.0" />
+    <PackageReference Include="MySql.Data" Version="8.3.0" />
+
+    <!-- Swagger / OpenAPI (optional but handy for testing) -->
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
+  </ItemGroup>
+
+</Project>

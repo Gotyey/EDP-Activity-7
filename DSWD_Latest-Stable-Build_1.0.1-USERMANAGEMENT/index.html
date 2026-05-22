@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DSWD Information System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Segmented Stylesheets -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/views.css">
+</head>
+<body class="no-auth">
+
+<!-- ═══════════════════════════════════════════════
+     SIDEBAR
+═══════════════════════════════════════════════ -->
+<aside id="sidebar" class="collapsed">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <img src="DSWDLogo.png" alt="DSWD Logo">
+    </div>
+    <div class="sidebar-title">
+      DSWD InfoSys
+      <span>Bicol Region V</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Main</div>
+    <div class="nav-item active" onclick="showView('dashboard')" data-view="dashboard">
+      <!-- Dashboard icon -->
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+        <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+        <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+      </svg>
+      <span>Dashboard</span>
+    </div>
+    <div class="nav-item" onclick="showView('beneficiary')" data-view="beneficiary">
+      <!-- Beneficiary / People icon -->
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+        <circle cx="9" cy="7" r="4"/>
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+      </svg>
+      <span>Register Beneficiary</span>
+    </div>
+    <div class="nav-item" onclick="showView('beneficiary-list')" data-view="beneficiary-list">
+      <!-- List icon -->
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+      </svg>
+      <span>Beneficiary Records</span>
+    </div>
+    <div class="nav-item" onclick="showView('assistance')" data-view="assistance">
+      <!-- Assistance / Heart icon -->
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+      </svg>
+      <span>Assistance Distribution</span>
+    </div>
+    <div class="nav-item" onclick="showView('inventory')" data-view="inventory">
+      <!-- Inventory / Box icon -->
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+        <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+        <line x1="12" y1="22.08" x2="12" y2="12"/>
+      </svg>
+      <span>Inventory Management</span>
+    </div>
+
+    <div class="nav-section-label">Administration</div>
+    <div class="nav-item" onclick="showView('user-management')" data-view="user-management">
+      <!-- User Management / Shield icon -->
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M12 2l7 4v6c0 5-4 8-7 9-3-1-7-4-7-9V6z"/>
+        <path d="M9 12l2 2 4-4"/>
+      </svg>
+      <span>User Management</span>
+    </div>
+    <div class="nav-item" onclick="showView('report')" data-view="report">
+      <!-- Report / File icon -->
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+        <line x1="16" y1="13" x2="8" y2="13"/>
+        <line x1="16" y1="17" x2="8" y2="17"/>
+        <polyline points="10 9 9 9 8 9"/>
+      </svg>
+      <span>Report Generator</span>
+    </div>
+
+    <div class="nav-section-label">System</div>
+    <div class="nav-item" onclick="showView('about')" data-view="about">
+      <!-- Info icon -->
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="16" x2="12" y2="12"/>
+        <line x1="12" y1="8" x2="12.01" y2="8"/>
+      </svg>
+      <span>About the Program</span>
+    </div>
+    <div class="nav-item nav-logout" onclick="logout()">
+      <!-- Logout icon -->
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+        <polyline points="16 17 21 12 16 7"/>
+        <line x1="21" y1="12" x2="9" y2="12"/>
+      </svg>
+      <span>Log Out</span>
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="user-info">
+      <div class="user-avatar" id="sidebar-avatar">AD</div>
+      <div>
+        <div class="user-name" id="sidebar-username">Admin</div>
+        <div class="user-role" id="sidebar-role">System Administrator</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ═══════════════════════════════════════════════
+     MAIN AREA
+═══════════════════════════════════════════════ -->
+<div id="main">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <button id="toggle-sidebar" onclick="toggleSidebar()" title="Toggle Sidebar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <line x1="3" y1="12" x2="21" y2="12"/>
+        <line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+    <div class="topbar-title">Department of Social Welfare and Development</div>
+    <div class="topbar-actions">
+      <div class="view-indicator">Module: <strong id="current-module">Dashboard</strong></div>
+      <span class="topbar-date" id="topbar-date"></span>
+      <span class="topbar-badge">3 Pending</span>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <div id="content">
+
+    <!-- ══════════════════════════════
+         VIEW: LOGIN
+    ══════════════════════════════ -->
+    <div id="view-login" class="view active">
+      <div class="auth-wrapper">
+        <div class="auth-box card">
+          <div class="card-body">
+            <div class="auth-brand">
+              <div class="auth-brand-logo">
+                <img src="DSWDLogo.png" alt="DSWD Logo" width="90" height="90">
+              </div>
+              <h2 class="auth-title">DSWD Information System</h2>
+              <p class="auth-sub">Bicol Region V &mdash; Employee Portal</p>
+            </div>
+
+            <div id="login-error" class="alert alert-danger" style="display:none">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span id="login-error-msg">Invalid credentials or inactive account.</span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Employee ID</label>
+              <div class="input-icon-wrap">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><circle cx="12" cy="12" r="1"/></svg>
+                <input type="text" id="login-user" class="form-control" placeholder="Enter your Employee ID" onkeydown="if(event.key==='Enter') doLogin()">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Password</label>
+              <div class="input-icon-wrap">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <input type="password" id="login-pass" class="form-control" placeholder="Enter your password" onkeydown="if(event.key==='Enter') doLogin()">
+                <button class="toggle-pass" onclick="togglePassword('login-pass', this)" tabindex="-1">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <button class="btn btn-primary btn-full btn-lg" onclick="doLogin()">Sign In</button>
+
+            <div class="auth-links">
+              <span class="link-text" onclick="showRecovery()">Forgot password?</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════
+         VIEW: PASSWORD RECOVERY
+    ══════════════════════════════ -->
+    <div id="view-recovery" class="view">
+      <div class="auth-wrapper">
+        <div class="auth-box card">
+          <div class="card-body">
+
+            <div class="auth-brand">
+              <div class="auth-back" onclick="showView('login')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+                Back to Sign In
+              </div>
+              <h2 class="auth-title" style="margin-top:16px">Password Recovery</h2>
+            </div>
+
+            <!-- Shared error box -->
+            <div id="recovery-error" class="alert alert-danger" style="display:none;margin-bottom:16px">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span id="recovery-error-msg"></span>
+            </div>
+
+            <!-- Success box -->
+            <div id="recovery-success" class="alert alert-success" style="display:none">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Password changed successfully! Redirecting to Sign In…
+            </div>
+
+            <!-- ── STEP 1: Enter Employee ID ── -->
+            <div id="recovery-step-1">
+              <p class="auth-sub" style="margin-bottom:18px">Enter your Employee ID to retrieve your security question.</p>
+              <div class="form-group">
+                <label class="form-label">Employee ID <span class="required">*</span></label>
+                <div class="input-icon-wrap">
+                  <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+                  <input type="text" id="recovery-empid" class="form-control" placeholder="e.g. EMP-2026-001"
+                         onkeydown="if(event.key==='Enter') recoveryFetchQuestion()">
+                </div>
+              </div>
+              <button class="btn btn-primary btn-full" onclick="recoveryFetchQuestion()">Continue</button>
+            </div>
+
+            <!-- ── STEP 2: Answer security question ── -->
+            <div id="recovery-step-2" style="display:none">
+              <p class="auth-sub" style="margin-bottom:6px">Answer your security question to verify your identity.</p>
+              <div class="alert alert-info" style="margin:14px 0 18px;font-size:13.5px">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                <span id="recovery-question-text" style="font-style:italic"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Your Answer <span class="required">*</span></label>
+                <input type="text" id="recovery-answer" class="form-control" placeholder="Type your answer here"
+                       onkeydown="if(event.key==='Enter') recoveryVerifyAnswer()">
+              </div>
+              <div class="flex-end">
+                <button class="btn btn-ghost" onclick="recoveryShowStep(1); recoveryHideError()">Back</button>
+                <button class="btn btn-primary" onclick="recoveryVerifyAnswer()">Verify Answer</button>
+              </div>
+            </div>
+
+            <!-- ── STEP 3: Set new password ── -->
+            <div id="recovery-step-3" style="display:none">
+              <p class="auth-sub" style="margin-bottom:18px">Identity verified. Enter your new password below.</p>
+              <div class="form-group">
+                <label class="form-label">New Password <span class="required">*</span></label>
+                <div class="input-icon-wrap">
+                  <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  <input type="password" id="recovery-newpass" class="form-control" placeholder="Minimum 6 characters">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Confirm Password <span class="required">*</span></label>
+                <div class="input-icon-wrap">
+                  <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  <input type="password" id="recovery-newpass2" class="form-control" placeholder="Re-enter new password"
+                         onkeydown="if(event.key==='Enter') recoveryResetPassword()">
+                </div>
+              </div>
+              <button class="btn btn-primary btn-full" onclick="recoveryResetPassword()">Change Password</button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════
+         VIEW: DASHBOARD
+    ══════════════════════════════ -->
+    <div id="view-dashboard" class="view">
+      <div class="page-header dashboard-header">
+        <div class="dashboard-logo-container">
+          <img src="DSWDLogo.png" alt="DSWD Logo" class="dashboard-logo">
+        </div>
+        <div>
+          <h1>Dashboard Overview</h1>
+          <p id="dash-date" class="page-sub"></p>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#e8f0fe">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#003087" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="stat-body">
+            <div class="stat-label">Total Beneficiaries</div>
+            <div class="stat-value">14,832</div>
+            <div class="stat-change positive">+142 this month</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#fef8e7">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c47a00" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div class="stat-body">
+            <div class="stat-label">Active Programs</div>
+            <div class="stat-value">6</div>
+            <div class="stat-change neutral">No change</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#e6f4ea">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a6e2e" stroke-width="1.8"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="stat-body">
+            <div class="stat-label">Assistance Released</div>
+            <div class="stat-value">₱2.4M</div>
+            <div class="stat-change positive">+₱180K this month</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#fde8ec">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a50e1f" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <div class="stat-body">
+            <div class="stat-label">Pending Applications</div>
+            <div class="stat-value">3</div>
+            <div class="stat-change negative">Needs attention</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Recent Registrations</div>
+            <button class="btn btn-ghost btn-sm" onclick="showView('beneficiary')">Add New</button>
+          </div>
+          <div class="card-body" style="padding:0">
+            <table class="data-table">
+              <thead><tr><th>Name</th><th>Program</th><th>Date</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Santos, Maria R.</td><td>4Ps</td><td>May 8, 2026</td><td><span class="badge badge-green">Active</span></td></tr>
+                <tr><td>Reyes, Jose T.</td><td>AICS</td><td>May 7, 2026</td><td><span class="badge badge-yellow">Pending</span></td></tr>
+                <tr><td>Bautista, Ana L.</td><td>SLP</td><td>May 6, 2026</td><td><span class="badge badge-green">Active</span></td></tr>
+                <tr><td>Garcia, Pedro M.</td><td>DSYAP</td><td>May 5, 2026</td><td><span class="badge badge-red">Inactive</span></td></tr>
+                <tr><td>Cruz, Nena V.</td><td>4Ps</td><td>May 4, 2026</td><td><span class="badge badge-green">Active</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Programs Overview</div></div>
+          <div class="card-body">
+            <div class="program-item">
+              <div class="program-name">4Ps &mdash; Pantawid Pamilyang Pilipino</div>
+              <div class="program-bar-wrap"><div class="program-bar" style="width:78%"></div></div>
+              <div class="program-count">9,208 beneficiaries</div>
+            </div>
+            <div class="program-item">
+              <div class="program-name">SLP &mdash; Sustainable Livelihood</div>
+              <div class="program-bar-wrap"><div class="program-bar" style="width:45%; background:var(--dswd-red)"></div></div>
+              <div class="program-count">3,341 beneficiaries</div>
+            </div>
+            <div class="program-item">
+              <div class="program-name">AICS &mdash; Assistance in Crisis</div>
+              <div class="program-bar-wrap"><div class="program-bar" style="width:18%; background:var(--dswd-gold)"></div></div>
+              <div class="program-count">1,421 beneficiaries</div>
+            </div>
+            <div class="program-item">
+              <div class="program-name">DSYAP &mdash; Youth Advancement</div>
+              <div class="program-bar-wrap"><div class="program-bar" style="width:10%; background:#6c757d"></div></div>
+              <div class="program-count">862 beneficiaries</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════
+         VIEW: BENEFICIARY REGISTRATION
+    ══════════════════════════════ -->
+    <div id="view-beneficiary" class="view">
+      <div class="page-header">
+        <div>
+          <h1>Beneficiary Registration</h1>
+          <p class="page-sub">Register a new beneficiary into the DSWD system</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-ghost" onclick="clearBeneficiaryForm()">Clear Form</button>
+          <button class="btn btn-primary" onclick="submitBeneficiary()">Submit Registration</button>
+        </div>
+      </div>
+
+      <div id="beneficiary-success" class="alert alert-success" style="display:none">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        Beneficiary registered successfully. The record has been saved to the database.
+      </div>
+
+      <div class="card" style="margin-bottom:20px">
+        <div class="card-header">
+          <div class="card-title">Section 1 &mdash; Personal Information</div>
+        </div>
+        <div class="card-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Last Name <span class="required">*</span></label>
+              <input type="text" id="ben-lastname" class="form-control" placeholder="e.g. Santos">
+            </div>
+            <div class="form-group">
+              <label class="form-label">First Name <span class="required">*</span></label>
+              <input type="text" id="ben-firstname" class="form-control" placeholder="e.g. Maria">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Middle Name</label>
+              <input type="text" id="ben-middlename" class="form-control" placeholder="e.g. Reyes">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Suffix</label>
+              <select id="ben-suffix" class="form-control">
+                <option value="">None</option><option>Jr.</option><option>Sr.</option><option>II</option><option>III</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Date of Birth <span class="required">*</span></label>
+              <input type="date" id="ben-dob" class="form-control">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Place of Birth <span class="required">*</span></label>
+              <input type="text" id="ben-pob" class="form-control" placeholder="Municipality, Province">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Sex <span class="required">*</span></label>
+              <select id="ben-sex" class="form-control">
+                <option value="">Select sex</option><option>Male</option><option>Female</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Civil Status <span class="required">*</span></label>
+              <select id="ben-civil" class="form-control">
+                <option value="">Select status</option><option>Single</option><option>Married</option><option>Widowed</option><option>Separated</option><option>Cohabiting</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:20px">
+        <div class="card-header"><div class="card-title">Section 2 &mdash; Contact &amp; Address</div></div>
+        <div class="card-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Mobile Number</label>
+              <input type="text" id="ben-mobile" class="form-control" placeholder="e.g. 09XX-XXX-XXXX">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <input type="email" id="ben-email" class="form-control" placeholder="e.g. juan@email.com">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Barangay <span class="required">*</span></label>
+              <input type="text" id="ben-brgy" class="form-control" placeholder="Barangay name">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Municipality / City <span class="required">*</span></label>
+              <input type="text" id="ben-city" class="form-control" placeholder="e.g. Naga City">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Province <span class="required">*</span></label>
+              <select id="ben-province" class="form-control">
+                <option value="">Select province</option>
+                <option>Albay</option><option>Camarines Norte</option><option>Camarines Sur</option>
+                <option>Catanduanes</option><option>Masbate</option><option>Sorsogon</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">ZIP Code</label>
+              <input type="text" id="ben-zip" class="form-control" placeholder="e.g. 4400">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-title">Section 3 &mdash; Program Enrollment</div></div>
+        <div class="card-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Program <span class="required">*</span></label>
+              <select id="ben-program" class="form-control">
+                <option value="">Select program</option>
+                <option>4Ps &mdash; Pantawid Pamilyang Pilipino</option>
+                <option>SLP &mdash; Sustainable Livelihood</option>
+                <option>AICS &mdash; Assistance in Crisis</option>
+                <option>DSYAP &mdash; Youth Advancement</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Assistance Type</label>
+              <select id="ben-assistance" class="form-control">
+                <option value="">Select type</option>
+                <option>Cash Assistance</option><option>In-Kind Assistance</option>
+                <option>Livelihood Package</option><option>Educational Assistance</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Remarks / Notes</label>
+            <textarea id="ben-remarks" class="form-control" placeholder="Enter any additional notes about this beneficiary..."></textarea>
+          </div>
+          <div class="flex-end">
+            <button class="btn btn-ghost" onclick="clearBeneficiaryForm()">Clear</button>
+            <button class="btn btn-primary" onclick="submitBeneficiary()">Submit Registration</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════
+         VIEW: BENEFICIARY LIST
+    ══════════════════════════════ -->
+    <div id="view-beneficiary-list" class="view">
+      <div class="page-header">
+        <div>
+          <h1>Beneficiary Records</h1>
+          <p class="page-sub">Comprehensive list of all registered beneficiaries</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">All Beneficiaries</div>
+          <div class="search-wrap">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="ben-list-search" class="form-control search-input" placeholder="Search by name or code…" oninput="loadBeneficiaryList()">
+          </div>
+        </div>
+        <div class="card-body" style="padding:0">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Full Name</th>
+                <th>Sex</th>
+                <th>Program</th>
+                <th>Address</th>
+              </tr>
+            </thead>
+            <tbody id="ben-list-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════
+         VIEW: USER MANAGEMENT
+    ══════════════════════════════ -->
+    <div id="view-user-management" class="view">
+      <div class="page-header">
+        <div>
+          <h1>User Management</h1>
+          <p class="page-sub">Add, update, and manage system accounts</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-primary" onclick="showAddUserModal()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-right:6px"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Account
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Account List</div>
+          <div class="search-wrap">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="user-search" class="form-control search-input" placeholder="Search by name, ID, or email…" oninput="searchUsers()">
+          </div>
+        </div>
+        <div class="card-body" style="padding:0">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Employee ID</th>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="user-table-body">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+          <div id="user-table-empty" class="table-empty" style="display:none">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            No accounts found.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════
+         VIEW: REPORTS
+    ══════════════════════════════ -->
+    <div id="view-report" class="view">
+      <div class="page-header">
+        <div>
+          <h1>Report Generator</h1>
+          <p class="page-sub">Generate and export compliance and program reports</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:20px">
+        <div class="card-header"><div class="card-title">Step 1 &mdash; Select Report Type</div></div>
+        <div class="card-body">
+          <div class="report-type-grid">
+            <button class="report-type-btn selected" onclick="selectReportType(this)">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              <span class="report-type-name">Beneficiary Report</span>
+              <span class="report-type-desc">List of enrolled beneficiaries by program</span>
+            </button>
+            <button class="report-type-btn" onclick="selectReportType(this)">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              <span class="report-type-name">Financial Summary</span>
+              <span class="report-type-desc">Assistance released per program</span>
+            </button>
+            <button class="report-type-btn" onclick="selectReportType(this)">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              <span class="report-type-name">Program Compliance</span>
+              <span class="report-type-desc">Monitoring and compliance tracking</span>
+            </button>
+            <button class="report-type-btn" onclick="selectReportType(this)">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span class="report-type-name">Custom Report</span>
+              <span class="report-type-desc">Define your own parameters</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:20px">
+        <div class="card-header"><div class="card-title">Step 2 &mdash; Set Parameters</div></div>
+        <div class="card-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Region <span class="required">*</span></label>
+              <select class="form-control"><option>All Regions</option><option>Bicol Region V</option><option>NCR</option><option>Region III &mdash; Central Luzon</option></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Program <span class="required">*</span></label>
+              <select class="form-control"><option>All Programs</option><option>4Ps &mdash; Pantawid Pamilyang Pilipino</option><option>SLP &mdash; Sustainable Livelihood</option><option>AICS</option><option>DSYAP</option></select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Date From <span class="required">*</span></label>
+              <input type="date" class="form-control">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Date To <span class="required">*</span></label>
+              <input type="date" class="form-control">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Status Filter</label>
+              <select class="form-control"><option>All Statuses</option><option>Active</option><option>Pending</option><option>Inactive</option></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Export Format <span class="required">*</span></label>
+              <select class="form-control"><option>PDF Report</option><option>Excel Spreadsheet (.xlsx)</option><option>CSV File</option></select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Additional Notes / Remarks</label>
+            <textarea class="form-control" placeholder="Enter any additional notes to include in the report header..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:20px">
+        <div class="card-header"><div class="card-title">Step 3 &mdash; Data Grid &amp; Generation</div></div>
+        <div class="card-body">
+          <div id="report-grid-container" style="margin-bottom:20px; max-height:400px; overflow-y:auto; border:1px solid #eee; border-radius:8px">
+             <table class="data-table">
+                <thead id="report-grid-head">
+                   <tr><th>Select report type to view data...</th></tr>
+                </thead>
+                <tbody id="report-grid-body">
+                </tbody>
+             </table>
+          </div>
+          <div id="report-generated" class="alert alert-success" style="display:none">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            Report generated successfully. Your file is ready for download.
+          </div>
+          <div class="flex-end">
+            <button class="btn btn-ghost" onclick="resetReportView()">Clear Fields</button>
+            <button class="btn btn-outline" onclick="previewReportData()">Preview Data</button>
+            <button class="btn btn-primary" onclick="generateReport()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:8px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Export to MS Excel
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════
+         VIEW: ASSISTANCE DISTRIBUTION
+    ══════════════════════════════ -->
+    <div id="view-assistance" class="view">
+      <div class="page-header">
+        <div>
+          <h1>Assistance Distribution</h1>
+          <p class="page-sub">Record and monitor aid distribution to beneficiaries</p>
+        </div>
+        <div class="page-actions">
+           <button class="btn btn-primary" onclick="showAddAssistanceModal()">Record Distribution</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Distribution History</div>
+        </div>
+        <div class="card-body" style="padding:0">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Beneficiary</th>
+                <th>Amount</th>
+                <th>Distributed By</th>
+                <th>Remarks</th>
+              </tr>
+            </thead>
+            <tbody id="assistance-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════
+         VIEW: INVENTORY MANAGEMENT
+    ══════════════════════════════ -->
+    <div id="view-inventory" class="view">
+      <div class="page-header">
+        <div>
+          <h1>Inventory Management</h1>
+          <p class="page-sub">Track relief goods and available resources</p>
+        </div>
+        <div class="page-actions">
+           <button class="btn btn-primary" onclick="showAddInventoryModal()">Add Stock Entry</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Current Inventory</div>
+        </div>
+        <div class="card-body" style="padding:0">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Item Name</th>
+                <th>Quantity</th>
+                <th>Unit</th>
+                <th>Received Date</th>
+                <th>Recorded By</th>
+              </tr>
+            </thead>
+            <tbody id="inventory-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════
+         VIEW: ABOUT
+    ══════════════════════════════ -->
+    <div id="view-about" class="view">
+      <div class="page-header">
+        <div>
+          <h1>About the Program</h1>
+          <p class="page-sub">System information and department details</p>
+        </div>
+      </div>
+
+      <div class="about-hero">
+        <div class="about-hero-title">DSWD Information System</div>
+        <div class="about-hero-sub">An integrated digital platform for managing beneficiary records, program implementation, and compliance monitoring across the Department of Social Welfare and Development.</div>
+        <div class="about-version">Version 2.6.0 &mdash; May 2026</div>
+      </div>
+
+      <div class="about-grid">
+        <div class="card">
+          <div class="card-header"><div class="card-title">System Information</div></div>
+          <div class="card-body">
+            <div class="info-row"><span class="info-key">System Name</span><span class="info-val">DSWD InfoSys</span></div>
+            <div class="info-row"><span class="info-key">Version</span><span class="info-val">2.6.0</span></div>
+            <div class="info-row"><span class="info-key">Release Date</span><span class="info-val">May 9, 2026</span></div>
+            <div class="info-row"><span class="info-key">Platform</span><span class="info-val">Web-based (HTML5)</span></div>
+            <div class="info-row"><span class="info-key">Environment</span><span class="info-val">Production</span></div>
+            <div class="info-row"><span class="info-key">License</span><span class="info-val">Government Use Only</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Department Details</div></div>
+          <div class="card-body">
+            <div class="info-row"><span class="info-key">Agency</span><span class="info-val">DSWD</span></div>
+            <div class="info-row"><span class="info-key">Full Name</span><span class="info-val">Dept. of Social Welfare &amp; Dev.</span></div>
+            <div class="info-row"><span class="info-key">Head Office</span><span class="info-val">Batasan Pambansa Complex, QC</span></div>
+            <div class="info-row"><span class="info-key">Regional Office</span><span class="info-val">Bicol Region V</span></div>
+            <div class="info-row"><span class="info-key">Contact</span><span class="info-val">8931-8101</span></div>
+            <div class="info-row"><span class="info-key">Website</span><span class="info-val">www.dswd.gov.ph</span></div>
+          </div>
+        </div>
+        <div class="card" style="grid-column:1/-1">
+          <div class="card-header"><div class="card-title">Modules Available</div></div>
+          <div class="card-body" style="padding:0">
+            <table class="data-table">
+              <thead><tr><th>Module</th><th>Description</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Login</td><td>Secure employee authentication portal</td><td><span class="badge badge-green">Active</span></td></tr>
+                <tr><td>Password Recovery</td><td>Self-service credential reset via email</td><td><span class="badge badge-green">Active</span></td></tr>
+                <tr><td>Dashboard</td><td>Program statistics and beneficiary overview</td><td><span class="badge badge-green">Active</span></td></tr>
+                <tr><td>Beneficiary Registration</td><td>Register and manage beneficiaries</td><td><span class="badge badge-green">Active</span></td></tr>
+                <tr><td>User Management</td><td>Add, update, activate/deactivate accounts</td><td><span class="badge badge-green">Active</span></td></tr>
+                <tr><td>Report Generator</td><td>Exportable reports in PDF, XLSX, CSV formats</td><td><span class="badge badge-green">Active</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<!-- ═══════════════════════════════════════════════
+     MODAL: ADD / EDIT USER
+═══════════════════════════════════════════════ -->
+<div id="modal-overlay" class="modal-overlay" onclick="closeUserModal()"></div>
+<div id="user-modal" class="modal" style="display:none">
+  <div class="modal-header">
+    <h3 id="modal-title">Add New Account</h3>
+    <button class="modal-close" onclick="closeUserModal()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="modal-body">
+    <input type="hidden" id="manage-user-id">
+    <div class="form-group">
+      <label class="form-label">Employee ID <span class="required">*</span></label>
+      <input type="text" id="manage-emp-id" class="form-control" placeholder="e.g. EMP-2026-001">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Full Name <span class="required">*</span></label>
+      <input type="text" id="manage-fullname" class="form-control" placeholder="e.g. Juan Dela Cruz">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email Address <span class="required">*</span></label>
+      <input type="email" id="manage-email" class="form-control" placeholder="e.g. juan.delacruz@dswd.gov.ph">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password <span class="required">*</span></label>
+      <div class="input-icon-wrap">
+        <input type="password" id="manage-password" class="form-control" placeholder="Enter password">
+        <button class="toggle-pass" onclick="togglePassword('manage-password', this)" tabindex="-1">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Account Status</label>
+      <select id="manage-status" class="form-control">
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+      </select>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-ghost" onclick="closeUserModal()">Cancel</button>
+    <button class="btn btn-primary" onclick="saveUser()">Save Account</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     MODAL: RECORD ASSISTANCE
+═══════════════════════════════════════════════ -->
+<div id="assistance-modal" class="modal" style="display:none">
+  <div class="modal-header">
+    <h3>Record Distribution</h3>
+    <button class="modal-close" onclick="closeAssistanceModal()">&times;</button>
+  </div>
+  <div class="modal-body">
+    <div class="form-group">
+      <label class="form-label">Beneficiary <span class="required">*</span></label>
+      <select id="asst-beneficiary" class="form-control"></select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Amount (PHP) <span class="required">*</span></label>
+      <input type="number" id="asst-amount" class="form-control" placeholder="0.00">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Date <span class="required">*</span></label>
+      <input type="date" id="asst-date" class="form-control">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Remarks</label>
+      <textarea id="asst-remarks" class="form-control" placeholder="Optional notes..."></textarea>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-ghost" onclick="closeAssistanceModal()">Cancel</button>
+    <button class="btn btn-primary" onclick="saveAssistance()">Save Record</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     MODAL: STOCK ENTRY
+═══════════════════════════════════════════════ -->
+<div id="inventory-modal" class="modal" style="display:none">
+  <div class="modal-header">
+    <h3>Add Stock Entry</h3>
+    <button class="modal-close" onclick="closeInventoryModal()">&times;</button>
+  </div>
+  <div class="modal-body">
+    <div class="form-group">
+      <label class="form-label">Item Name <span class="required">*</span></label>
+      <input type="text" id="inv-name" class="form-control" placeholder="e.g. Rice (50kg)">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Quantity <span class="required">*</span></label>
+      <input type="number" id="inv-qty" class="form-control" placeholder="0">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Unit <span class="required">*</span></label>
+      <input type="text" id="inv-unit" class="form-control" placeholder="e.g. Bags, Boxes, Pcs">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Received Date <span class="required">*</span></label>
+      <input type="date" id="inv-date" class="form-control">
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-ghost" onclick="closeInventoryModal()">Cancel</button>
+    <button class="btn btn-primary" onclick="saveInventory()">Save Entry</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SCRIPTS (segmented)
+═══════════════════════════════════════════════ -->
+<script src="js/db.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/users.js"></script>
+<script src="js/beneficiary.js"></script>
+<script src="js/beneficiary_list.js"></script>
+<script src="js/assistance.js"></script>
+<script src="js/inventory.js"></script>
+<script src="js/reports.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
